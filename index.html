@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Noble House — Dubai Luxury Properties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   THE NOBLE HOUSE — DESIGN TOKENS
+   Gulf / Dubai luxury · Light & editorial
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sand:        #F2EFE8;
+  --sand-deep:   #E8E4DB;
+  --parchment:   #FAF8F4;
+  --ink:         #1C1A16;
+  --ink-muted:   #6A6560;
+  --ink-faint:   rgba(28,26,22,0.08);
+  --gold:        #A07840;
+  --gold-light:  #C49A60;
+  --gold-pale:   rgba(160,120,64,0.12);
+  --white:       #FFFFFF;
+  --ease-out:    cubic-bezier(0.16,1,0.3,1);
+  --ease-in-out: cubic-bezier(0.4,0,0.2,1);
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--parchment);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ── TYPOGRAPHY SCALE ─────────────────── */
+.t-display{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(72px,11vw,160px);
+  line-height:.9;
+  letter-spacing:-0.02em;
+}
+.t-display-md{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(40px,6vw,80px);
+  line-height:.95;
+  letter-spacing:-0.015em;
+}
+.t-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(28px,3.5vw,44px);
+  line-height:1.1;
+  letter-spacing:-0.01em;
+}
+.t-body{
+  font-size:14px;
+  font-weight:300;
+  line-height:1.75;
+  color:var(--ink-muted);
+}
+.t-label{
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.t-price{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:22px;
+  letter-spacing:-0.01em;
+}
+
+/* ── LAYOUT ───────────────────────────── */
+.container{
+  width:100%;
+  max-width:1380px;
+  margin:0 auto;
+  padding:0 clamp(20px,5vw,72px);
+}
+
+/* ── REVEAL ANIMATIONS ────────────────── */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);
+}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:80ms}
+.reveal-d2{transition-delay:160ms}
+.reveal-d3{transition-delay:240ms}
+.reveal-d4{transition-delay:320ms}
+.reveal-d5{transition-delay:400ms}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 clamp(20px,5vw,72px);
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 400ms var(--ease-in-out),border-color 400ms var(--ease-in-out),
+             backdrop-filter 400ms var(--ease-in-out);
+  border-bottom:1px solid transparent;
+}
+#nav.solid{
+  background:rgba(242,239,232,0.92);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-color:var(--ink-faint);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:11px;
+}
+.nav-logo-mark{
+  width:36px;height:36px;flex-shrink:0;
+}
+.nav-logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:400;letter-spacing:.04em;
+  color:var(--ink);
+}
+.nav-logo-text span{color:var(--gold)}
+.nav-links{
+  display:flex;gap:36px;list-style:none;
+}
+.nav-links a{
+  font-size:13px;font-weight:300;letter-spacing:.03em;
+  color:var(--ink);opacity:.6;
+  transition:opacity 180ms;
+}
+.nav-links a:hover{opacity:1}
+.nav-right{display:flex;align-items:center;gap:24px}
+.nav-cta{
+  font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;
+  padding:10px 22px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:2px;
+  transition:background 200ms,color 200ms;
+}
+.nav-cta:hover{background:var(--gold);color:#fff}
+.nav-lang{
+  font-size:12px;font-weight:300;letter-spacing:.08em;
+  color:var(--ink-muted);cursor:pointer;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero{
+  position:relative;height:100vh;min-height:640px;overflow:hidden;
+  background:var(--ink);
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=85&auto=format&fit=crop') center/cover no-repeat;
+  transform:scale(1.06);
+  will-change:transform;
+  transition:transform 0ms linear;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(28,26,22,.18) 0%,
+    rgba(28,26,22,.08) 40%,
+    rgba(28,26,22,.60) 80%,
+    rgba(28,26,22,.82) 100%
+  );
+}
+.hero-body{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 clamp(20px,5vw,72px) clamp(48px,8vh,88px);
+}
+.hero-eyebrow{
+  font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-light);margin-bottom:20px;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(64px,9.5vw,148px);
+  line-height:.9;letter-spacing:-0.025em;
+  color:#FAF8F4;
+  max-width:11ch;
+}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-sub{
+  margin-top:28px;
+  font-size:14px;font-weight:300;line-height:1.7;
+  color:rgba(250,248,244,.6);max-width:44ch;
+}
+.hero-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;
+  margin-top:48px;
+}
+.hero-stats{display:flex;gap:40px}
+.hero-stat{}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,4.5vw,56px);
+  font-weight:300;line-height:1;
+  color:#FAF8F4;
+}
+.hero-stat-num sup{font-size:.45em;vertical-align:super;margin-left:1px}
+.hero-stat-label{
+  font-size:11px;font-weight:300;letter-spacing:.08em;
+  color:rgba(250,248,244,.45);margin-top:5px;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:14px;
+  background:rgba(250,248,244,.92);
+  color:var(--ink);
+  padding:14px 14px 14px 26px;
+  border-radius:2px;
+  font-size:13px;font-weight:400;letter-spacing:.04em;
+  transition:transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out);
+}
+.hero-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 40px rgba(28,26,22,.22);
+}
+.hero-cta-arrow{
+  width:40px;height:40px;border-radius:1px;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 200ms var(--ease-out);
+}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(3px)}
+.hero-cta-arrow svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.8}
+
+/* Scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,rgba(250,248,244,0),rgba(250,248,244,.5));
+  animation:scrollpulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollpulse{
+  0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.4}
+  50%{transform:scaleY(1);transform-origin:top;opacity:1}
+}
+.hero-scroll-label{
+  font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(250,248,244,.35);writing-mode:vertical-lr;
+}
+
+/* ═══════════════════════════════════════
+   TICKER STRIP
+═══════════════════════════════════════ */
+.ticker-strip{
+  background:var(--ink);
+  border-top:1px solid rgba(250,248,244,.08);
+  border-bottom:1px solid rgba(250,248,244,.08);
+  overflow:hidden;padding:14px 0;
+  display:flex;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:ticker 28s linear infinite;
+  white-space:nowrap;
+}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:24px;
+  padding:0 32px;
+  font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(250,248,244,.4);
+}
+.ticker-dot{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gold);opacity:.7;flex-shrink:0;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════
+   PROPERTIES
+═══════════════════════════════════════ */
+#properties{
+  background:var(--parchment);
+  padding:clamp(80px,11vw,160px) 0;
+}
+.section-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;
+  margin-bottom:56px;
+}
+.section-label{
+  font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::before{
+  content:'';display:block;width:28px;height:1px;background:var(--gold);
+}
+.section-title-line{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(36px,5vw,62px);
+  line-height:.95;letter-spacing:-0.015em;
+  color:var(--ink);
+}
+.section-title-line em{font-style:italic;color:var(--gold)}
+.section-view-all{
+  font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--gold-pale);padding-bottom:2px;
+  transition:gap 200ms;white-space:nowrap;align-self:flex-end;
+  margin-bottom:6px;
+}
+.section-view-all:hover{gap:14px}
+.section-view-all svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.8}
+
+/* Filter tabs */
+.prop-filters{
+  display:flex;gap:6px;margin-bottom:40px;flex-wrap:wrap;
+}
+.prop-filter{
+  font-size:12px;font-weight:300;letter-spacing:.04em;
+  padding:8px 20px;border-radius:2px;
+  border:1px solid var(--ink-faint);
+  color:var(--ink-muted);
+  cursor:pointer;
+  transition:all 200ms;
+  background:transparent;
+}
+.prop-filter.active,
+.prop-filter:hover{
+  background:var(--ink);color:var(--parchment);border-color:var(--ink);
+}
+
+/* Property grid */
+.prop-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.prop-grid .prop-card:first-child{
+  grid-column:span 2;
+}
+.prop-card{
+  position:relative;border-radius:3px;overflow:hidden;
+  background:var(--sand);
+  transition:transform 380ms var(--ease-out),box-shadow 380ms var(--ease-out);
+  cursor:pointer;
+}
+.prop-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(28,26,22,.12);
+}
+.prop-img-wrap{
+  position:relative;overflow:hidden;
+}
+.prop-card:first-child .prop-img-wrap{aspect-ratio:16/9}
+.prop-card:not(:first-child) .prop-img-wrap{aspect-ratio:3/2}
+.prop-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 600ms var(--ease-out);
+}
+.prop-card:hover .prop-img{transform:scale(1.04)}
+.prop-badge{
+  position:absolute;top:16px;left:16px;
+  background:var(--gold);color:#fff;
+  font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 12px;border-radius:1px;
+}
+.prop-badge.off-plan{background:var(--ink)}
+.prop-info{padding:22px 24px 24px}
+.prop-location{
+  font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.prop-location svg{width:10px;height:10px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
+.prop-name{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;font-size:clamp(18px,2vw,24px);
+  letter-spacing:-0.01em;line-height:1.2;
+  color:var(--ink);margin-bottom:10px;
+}
+.prop-specs{
+  display:flex;gap:18px;margin-bottom:16px;
+}
+.prop-spec{
+  font-size:12px;font-weight:300;color:var(--ink-muted);
+  display:flex;align-items:center;gap:5px;
+}
+.prop-spec svg{width:12px;height:12px;stroke:var(--ink-muted);fill:none;stroke-width:1.8;flex-shrink:0}
+.prop-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:16px;border-top:1px solid var(--ink-faint);
+}
+.prop-price{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;font-size:20px;letter-spacing:-0.01em;
+  color:var(--ink);
+}
+.prop-price span{font-size:12px;font-weight:300;color:var(--ink-muted);margin-left:3px}
+.prop-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gold-pale);
+  display:flex;align-items:center;justify-content:center;
+  transition:background 200ms;
+}
+.prop-card:hover .prop-btn{background:var(--gold)}
+.prop-btn svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2}
+.prop-card:hover .prop-btn svg{stroke:#fff}
+
+/* ═══════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════ */
+#services{
+  background:var(--sand);
+  padding:clamp(80px,11vw,160px) 0;
+  position:relative;overflow:hidden;
+}
+/* Decorative large letter */
+.services-bg-letter{
+  position:absolute;right:-0.05em;top:50%;transform:translateY(-50%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(200px,28vw,420px);
+  font-weight:300;line-height:1;
+  color:rgba(28,26,22,.028);
+  pointer-events:none;user-select:none;
+  letter-spacing:-.05em;
+}
+.services-grid{
+  display:grid;grid-template-columns:1fr 1.6fr;
+  gap:clamp(48px,8vw,120px);align-items:start;
+}
+.services-left{}
+.services-intro{
+  font-size:14px;font-weight:300;line-height:1.8;
+  color:var(--ink-muted);max-width:38ch;margin-top:24px;
+}
+.services-contact{
+  margin-top:40px;
+  display:flex;align-items:center;gap:16px;
+}
+.services-contact-img{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--sand-deep);
+}
+.services-contact-info{}
+.services-contact-name{
+  font-size:13px;font-weight:400;color:var(--ink);
+}
+.services-contact-role{
+  font-size:11px;font-weight:300;letter-spacing:.04em;
+  color:var(--ink-muted);margin-top:2px;
+}
+.services-list{
+  display:flex;flex-direction:column;gap:0;
+  list-style:none;
+}
+.service-item{
+  display:flex;gap:28px;align-items:flex-start;
+  padding:28px 0;
+  border-bottom:1px solid var(--ink-faint);
+  cursor:pointer;
+  transition:background 200ms;
+}
+.service-item:first-child{border-top:1px solid var(--ink-faint)}
+.service-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;font-weight:300;color:var(--gold);
+  flex-shrink:0;padding-top:3px;letter-spacing:.05em;
+}
+.service-content{flex:1}
+.service-name{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;font-size:20px;letter-spacing:-0.01em;
+  color:var(--ink);margin-bottom:8px;
+  transition:color 200ms;
+}
+.service-item:hover .service-name{color:var(--gold)}
+.service-desc{
+  font-size:13px;font-weight:300;line-height:1.65;
+  color:var(--ink-muted);max-width:48ch;
+}
+.service-arrow{
+  flex-shrink:0;margin-top:2px;
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--ink-faint);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 200ms,background 200ms,transform 200ms;
+}
+.service-item:hover .service-arrow{
+  border-color:var(--gold);background:var(--gold);transform:translateX(4px);
+}
+.service-arrow svg{width:12px;height:12px;stroke:var(--ink-muted);fill:none;stroke-width:2}
+.service-item:hover .service-arrow svg{stroke:#fff}
+
+/* ═══════════════════════════════════════
+   WHY THE NOBLE HOUSE
+═══════════════════════════════════════ */
+#why{
+  background:var(--ink);
+  padding:clamp(80px,11vw,160px) 0;
+  position:relative;overflow:hidden;
+}
+.why-bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat;
+  opacity:.12;
+}
+.why-inner{position:relative;z-index:2}
+.why-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(40px,6vw,96px);align-items:end;
+  margin-bottom:clamp(60px,8vw,112px);
+}
+.why-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(48px,7vw,100px);
+  line-height:.9;letter-spacing:-0.02em;
+  color:var(--parchment);
+}
+.why-title em{font-style:italic;color:var(--gold-light)}
+.why-statement{
+  font-size:clamp(14px,1.5vw,17px);
+  font-weight:300;line-height:1.75;
+  color:rgba(250,248,244,.55);max-width:46ch;
+}
+.why-statement strong{color:rgba(250,248,244,.85);font-weight:400}
+
+/* Pillars */
+.why-pillars{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(250,248,244,.08);
+  border:1px solid rgba(250,248,244,.08);
+  border-radius:3px;overflow:hidden;
+}
+.pillar{
+  background:rgba(28,26,22,.6);
+  backdrop-filter:blur(8px);
+  padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,32px);
+  transition:background 300ms;
+  position:relative;
+}
+.pillar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform 400ms var(--ease-out);
+}
+.pillar:hover{background:rgba(40,36,30,.8)}
+.pillar:hover::before{transform:scaleX(1)}
+.pillar-icon{
+  width:40px;height:40px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(250,248,244,.12);border-radius:2px;
+}
+.pillar-icon svg{width:18px;height:18px;stroke:var(--gold-light);fill:none;stroke-width:1.5}
+.pillar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;font-size:18px;letter-spacing:-0.01em;
+  color:var(--parchment);margin-bottom:10px;line-height:1.2;
+}
+.pillar-body{
+  font-size:12px;font-weight:300;line-height:1.7;
+  color:rgba(250,248,244,.45);
+}
+
+/* Stats bar */
+.why-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+  margin-top:clamp(48px,6vw,80px);
+  border-top:1px solid rgba(250,248,244,.08);
+  padding-top:clamp(40px,5vw,64px);
+}
+.why-stat{
+  padding:0 clamp(20px,2.5vw,32px);
+  border-right:1px solid rgba(250,248,244,.08);
+}
+.why-stat:first-child{padding-left:0}
+.why-stat:last-child{border-right:none}
+.why-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(40px,5.5vw,72px);
+  line-height:1;color:var(--parchment);
+  letter-spacing:-0.02em;
+}
+.why-stat-num sup{font-size:.4em;vertical-align:super}
+.why-stat-label{
+  font-size:11px;font-weight:300;letter-spacing:.06em;
+  color:rgba(250,248,244,.4);margin-top:8px;
+}
+
+/* ═══════════════════════════════════════
+   CONTACT / FOOTER
+═══════════════════════════════════════ */
+#contact{
+  background:var(--parchment);
+  padding:clamp(80px,11vw,160px) 0 0;
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(48px,8vw,120px);
+  align-items:start;
+}
+.contact-left{}
+.contact-intro{
+  font-size:14px;font-weight:300;line-height:1.75;
+  color:var(--ink-muted);max-width:40ch;margin-top:24px;margin-bottom:40px;
+}
+.contact-detail{
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;
+}
+.contact-detail-icon{
+  width:36px;height:36px;border-radius:2px;
+  background:var(--gold-pale);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.contact-detail-icon svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.contact-detail-label{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-muted);margin-bottom:3px;
+}
+.contact-detail-val{
+  font-size:14px;font-weight:300;color:var(--ink);line-height:1.5;
+}
+.contact-detail-val a{color:var(--ink);transition:color 180ms}
+.contact-detail-val a:hover{color:var(--gold)}
+
+/* Form */
+.contact-form{display:flex;flex-direction:column;gap:16px;padding-top:4px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-label{
+  font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.form-input,.form-select,.form-textarea{
+  background:var(--sand);
+  border:1px solid var(--ink-faint);
+  border-radius:2px;
+  padding:13px 16px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:300;
+  color:var(--ink);
+  outline:none;
+  transition:border-color 200ms;
+  width:100%;
+  -webkit-appearance:none;
+}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(28,26,22,.3)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--gold);
+}
+.form-textarea{resize:vertical;min-height:110px}
+.form-select{
+  background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%236A6560' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:38px;
+}
+.form-submit{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--ink);color:var(--parchment);
+  padding:15px 15px 15px 28px;border-radius:2px;
+  font-size:13px;font-weight:400;letter-spacing:.04em;
+  cursor:pointer;border:none;font-family:inherit;
+  transition:transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out);
+  align-self:flex-start;
+  margin-top:6px;
+}
+.form-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(28,26,22,.18);
+}
+.form-submit-arrow{
+  width:38px;height:38px;border-radius:1px;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 200ms;
+}
+.form-submit:hover .form-submit-arrow{transform:translateX(3px)}
+.form-submit-arrow svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
+.form-note{
+  font-size:11px;font-weight:300;letter-spacing:.02em;
+  color:var(--ink-muted);margin-top:4px;
+}
+
+/* Footer bar */
+.footer-bar{
+  margin-top:clamp(72px,10vw,120px);
+  border-top:1px solid var(--ink-faint);
+  padding:32px 0;
+}
+.footer-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:400;letter-spacing:.04em;
+  color:var(--ink);
+}
+.footer-logo span{color:var(--gold)}
+.footer-links-bar{
+  display:flex;gap:28px;list-style:none;
+}
+.footer-links-bar a{
+  font-size:12px;font-weight:300;letter-spacing:.03em;
+  color:var(--ink-muted);transition:color 180ms;
+}
+.footer-links-bar a:hover{color:var(--gold)}
+.footer-copy{
+  font-size:11px;font-weight:300;letter-spacing:.04em;
+  color:var(--ink-muted);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+/* BURGER BUTTON */
+.burger{
+  display:none;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;width:40px;height:40px;cursor:pointer;
+  background:none;border:none;padding:0;z-index:9999;position:relative;
+}
+.burger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--ink);
+  transition:transform 300ms,opacity 300ms;
+}
+.burger.open span{background:#fff}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-nav{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--ink);
+  flex-direction:column;justify-content:center;align-items:center;gap:40px;
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity 350ms,visibility 350ms;
+  display:flex;
+}
+.mobile-nav.open{opacity:1;pointer-events:all;visibility:visible}
+.mobile-nav a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:300;letter-spacing:.02em;
+  color:#FAF8F4;text-decoration:none;
+  transition:color 200ms;
+}
+.mobile-nav a:hover{color:var(--gold)}
+.mobile-nav-close{
+  position:absolute;top:24px;right:24px;
+  background:none;border:none;cursor:pointer;
+  width:40px;height:40px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;
+}
+.mobile-nav-close span{
+  display:block;width:22px;height:1.5px;background:#FAF8F4;
+}
+.mobile-nav-close span:nth-child(1){transform:translateY(0.75px) rotate(45deg)}
+.mobile-nav-close span:nth-child(2){transform:translateY(-0.75px) rotate(-45deg)}
+.mobile-nav .mobile-cta{
+  margin-top:8px;
+  font-family:inherit;font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  padding:12px 36px;border:1px solid var(--gold);color:var(--gold);border-radius:2px;
+  font-family:var(--f-body);
+}
+@media(max-width:900px){
+  .nav-links,.nav-right{display:none}
+  .burger{display:flex}
+  .mobile-nav{display:flex}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:28px;margin-top:32px}
+  .hero-stats{flex-direction:row;gap:28px;flex-wrap:wrap}
+  .hero-cta{width:100%;justify-content:space-between}
+  .prop-grid{grid-template-columns:1fr}
+  .prop-grid .prop-card:first-child{grid-column:span 1}
+  .services-grid{grid-template-columns:1fr}
+  .why-top{grid-template-columns:1fr;gap:32px}
+  .why-pillars{grid-template-columns:1fr 1fr}
+  .why-stats{grid-template-columns:1fr 1fr;gap:32px;border-top:none;padding-top:0}
+  .why-stat{border-right:none;padding:0}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-links-bar{display:none}
+}
+@media(max-width:600px){
+  .hero-title{font-size:clamp(42px,13vw,64px)}
+  .hero-sub{font-size:13px}
+  .hero-stats{gap:20px}
+  .hero-stat-num{font-size:clamp(28px,8vw,40px)}
+  .why-pillars{grid-template-columns:1fr}
+  .why-stats{grid-template-columns:1fr 1fr}
+  .prop-img{height:220px}
+  .form-submit{width:100%}
+  .footer-cols{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero-img,.ticker-track,.prop-card,.pillar,.prop-img{
+    animation:none!important;transition:none!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="The Noble House">
+    <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="34" height="34" rx="2" stroke="#1C1A16" stroke-width="1.2"/>
+      <path d="M10 26V10h6c5.523 0 10 3.582 10 8s-4.477 8-10 8h-6z" stroke="#A07840" stroke-width="1.4" fill="none"/>
+      <path d="M13 14v8M16 14v8" stroke="#A07840" stroke-width="1" opacity=".5"/>
+    </svg>
+    <span class="nav-logo-text">THE NOBLE <span>HOUSE</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Noble House</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-lang">AR / EN</span>
+    <a href="#contact" class="nav-cta">Book a Viewing</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Close menu">
+    <span></span><span></span>
+  </button>
+  <a href="#properties" onclick="closeMobileNav()">Properties</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#why" onclick="closeMobileNav()">Why Noble House</a>
+  <a href="#contact" class="mobile-cta" onclick="closeMobileNav()">Book a Viewing</a>
+</div>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-img" id="hero-parallax" role="img" aria-label="Luxury Dubai villa exterior"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-body">
+    <p class="hero-eyebrow">Dubai · Abu Dhabi · Palm Jumeirah</p>
+    <h1 class="hero-title">
+      Where <em>space</em><br>meets legacy.
+    </h1>
+    <p class="hero-sub">
+      The Noble House curates the Gulf's most exceptional residential addresses — off-plan, ready, and ultra-prime — for clients who measure value in decades, not quarters.
+    </p>
+    <div class="hero-bottom">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">AED 14<sup>B</sup></div>
+          <div class="hero-stat-label">portfolio transacted</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">620<sup>+</sup></div>
+          <div class="hero-stat-label">clients placed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">11</div>
+          <div class="hero-stat-label">years in market</div>
+        </div>
+      </div>
+      <a href="#properties" class="hero-cta">
+        View Properties
+        <span class="hero-cta-arrow">
+          <svg viewBox="0 0 17 17"><line x1="3" y1="8.5" x2="14" y2="8.5"/><polyline points="10,4.5 14,8.5 10,12.5"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-label">scroll</span>
+  </div>
+</section>
+
+<!-- ═══ TICKER ════════════════════════════════════════════════ -->
+<div class="ticker-strip" aria-hidden="true">
+  <div class="ticker-track">
+    <!-- two copies for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>Palm Jumeirah Villas</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Downtown Dubai Penthouses</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Emirates Hills Estates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Dubai Hills Collection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Abu Dhabi Waterfront</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Jumeirah Golf Estates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Creek Harbour Residences</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Palm Jumeirah Villas</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Downtown Dubai Penthouses</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Emirates Hills Estates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Dubai Hills Collection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Abu Dhabi Waterfront</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Jumeirah Golf Estates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Creek Harbour Residences</span>
+  </div>
+</div>
+
+<!-- ═══ PROPERTIES ════════════════════════════════════════════ -->
+<section id="properties">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">Featured Listings</div>
+        <h2 class="section-title-line">Curated <em>residences</em></h2>
+      </div>
+      <a href="#" class="section-view-all">
+        All Properties
+        <svg viewBox="0 0 14 14"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8,3 12,7 8,11"/></svg>
+      </a>
+    </div>
+
+    <div class="prop-filters reveal reveal-d1">
+      <button class="prop-filter active">All</button>
+      <button class="prop-filter">Villas</button>
+      <button class="prop-filter">Penthouses</button>
+      <button class="prop-filter">Off-Plan</button>
+      <button class="prop-filter">Waterfront</button>
+      <button class="prop-filter">Golf</button>
+    </div>
+
+    <div class="prop-grid">
+
+      <!-- Card 1 — featured large -->
+      <article class="prop-card reveal reveal-d1">
+        <div class="prop-img-wrap">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200&q=80&auto=format&fit=crop" alt="Palm Jumeirah Signature Villa" loading="lazy"/>
+          <span class="prop-badge">Ready to Move</span>
+        </div>
+        <div class="prop-info">
+          <div class="prop-location">
+            <svg viewBox="0 0 10 13"><path d="M5 1C3.067 1 1.5 2.567 1.5 4.5c0 2.813 3.5 7.5 3.5 7.5s3.5-4.687 3.5-7.5C8.5 2.567 6.933 1 5 1z"/></svg>
+            Palm Jumeirah, Dubai
+          </div>
+          <h3 class="prop-name">Signature Villa — Frond L</h3>
+          <div class="prop-specs">
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><rect x="1" y="5" width="10" height="6" rx="1"/><path d="M4 5V3a2 2 0 014 0v2"/></svg>
+              6 Beds
+            </div>
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><path d="M1 8h10M3 8V5h6v3"/><circle cx="6" cy="3" r="1.5"/></svg>
+              7 Baths
+            </div>
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1"/><path d="M4 1v10M8 1v10M1 4h10M1 8h10" opacity=".5"/></svg>
+              12,400 sq ft
+            </div>
+          </div>
+          <div class="prop-footer">
+            <div class="prop-price">AED 42,000,000 <span>/ freehold</span></div>
+            <div class="prop-btn">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8,3 12,7 8,11"/></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="prop-card reveal reveal-d2">
+        <div class="prop-img-wrap">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&auto=format&fit=crop" alt="Downtown Dubai Penthouse" loading="lazy"/>
+          <span class="prop-badge off-plan">Off-Plan</span>
+        </div>
+        <div class="prop-info">
+          <div class="prop-location">
+            <svg viewBox="0 0 10 13"><path d="M5 1C3.067 1 1.5 2.567 1.5 4.5c0 2.813 3.5 7.5 3.5 7.5s3.5-4.687 3.5-7.5C8.5 2.567 6.933 1 5 1z"/></svg>
+            Downtown Dubai
+          </div>
+          <h3 class="prop-name">Sky Residences Penthouse</h3>
+          <div class="prop-specs">
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><rect x="1" y="5" width="10" height="6" rx="1"/><path d="M4 5V3a2 2 0 014 0v2"/></svg>
+              4 Beds
+            </div>
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1"/></svg>
+              6,200 sq ft
+            </div>
+          </div>
+          <div class="prop-footer">
+            <div class="prop-price">AED 18,500,000 <span>/ freehold</span></div>
+            <div class="prop-btn">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8,3 12,7 8,11"/></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="prop-card reveal reveal-d3">
+        <div class="prop-img-wrap">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80&auto=format&fit=crop" alt="Emirates Hills Estate" loading="lazy"/>
+          <span class="prop-badge">Ready to Move</span>
+        </div>
+        <div class="prop-info">
+          <div class="prop-location">
+            <svg viewBox="0 0 10 13"><path d="M5 1C3.067 1 1.5 2.567 1.5 4.5c0 2.813 3.5 7.5 3.5 7.5s3.5-4.687 3.5-7.5C8.5 2.567 6.933 1 5 1z"/></svg>
+            Emirates Hills
+          </div>
+          <h3 class="prop-name">Golf Course Estate — Sector E</h3>
+          <div class="prop-specs">
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><rect x="1" y="5" width="10" height="6" rx="1"/><path d="M4 5V3a2 2 0 014 0v2"/></svg>
+              7 Beds
+            </div>
+            <div class="prop-spec">
+              <svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1"/></svg>
+              18,000 sq ft
+            </div>
+          </div>
+          <div class="prop-footer">
+            <div class="prop-price">AED 58,000,000 <span>/ freehold</span></div>
+            <div class="prop-btn">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8,3 12,7 8,11"/></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ══════════════════════════════════════════════ -->
+<section id="services">
+  <div class="services-bg-letter" aria-hidden="true">D</div>
+  <div class="container">
+    <div class="services-grid">
+      <div class="services-left reveal">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title-line">Full-spectrum<br><em>advisory</em></h2>
+        <p class="services-intro">
+          From first viewing to final transfer, The Noble House manages every dimension of a luxury property transaction in the Gulf — with one dedicated advisor by your side throughout.
+        </p>
+        <div class="services-contact">
+          <img class="services-contact-img"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80&auto=format&fit=crop&face"
+            alt="Karim Al-Rashid, Senior Advisor"
+          />
+          <div class="services-contact-info">
+            <div class="services-contact-name">Karim Al-Rashid</div>
+            <div class="services-contact-role">Senior Advisor, The Noble House</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="services-list">
+        <li class="service-item reveal reveal-d1">
+          <span class="service-num">01</span>
+          <div class="service-content">
+            <div class="service-name">Property Acquisition</div>
+            <p class="service-desc">End-to-end buying support: market analysis, shortlisting, negotiation, due diligence, and transfer coordination with DLD.</p>
+          </div>
+          <div class="service-arrow">
+            <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="7,3 10,6 7,9"/></svg>
+          </div>
+        </li>
+        <li class="service-item reveal reveal-d2">
+          <span class="service-num">02</span>
+          <div class="service-content">
+            <div class="service-name">Portfolio Investment</div>
+            <p class="service-desc">Strategic multi-asset investment across freehold zones — from single units to portfolio blocks — with projected yield modelling.</p>
+          </div>
+          <div class="service-arrow">
+            <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="7,3 10,6 7,9"/></svg>
+          </div>
+        </li>
+        <li class="service-item reveal reveal-d3">
+          <span class="service-num">03</span>
+          <div class="service-content">
+            <div class="service-name">Off-Plan Advisory</div>
+            <p class="service-desc">Early access to pre-launch allocations from Emaar, Aldar, Nakheel, and boutique developers — with payment plan structuring.</p>
+          </div>
+          <div class="service-arrow">
+            <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="7,3 10,6 7,9"/></svg>
+          </div>
+        </li>
+        <li class="service-item reveal reveal-d4">
+          <span class="service-num">04</span>
+          <div class="service-content">
+            <div class="service-name">Leasing & Management</div>
+            <p class="service-desc">Full-service property management — tenant placement, EJARI, maintenance, and quarterly reporting for landlords and investors.</p>
+          </div>
+          <div class="service-arrow">
+            <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="7,3 10,6 7,9"/></svg>
+          </div>
+        </li>
+        <li class="service-item reveal reveal-d5">
+          <span class="service-num">05</span>
+          <div class="service-content">
+            <div class="service-name">Golden Visa Structuring</div>
+            <p class="service-desc">Property-backed UAE residency guidance — qualifying thresholds, documentation, and liaison with GDRFA across emirates.</p>
+          </div>
+          <div class="service-arrow">
+            <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="7,3 10,6 7,9"/></svg>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY THE NOBLE HOUSE ════════════════════════════════════════════════ -->
+<section id="why">
+  <div class="why-bg-img" role="img" aria-label="Dubai skyline at dusk"></div>
+  <div class="why-inner container">
+    <div class="why-top">
+      <div class="reveal">
+        <div class="section-label" style="color:var(--gold-light)">
+          <span style="background:var(--gold-light)"></span>
+          Why Noble House
+        </div>
+        <h2 class="why-title">
+          The right<br><em>advisor</em><br>changes<br>everything.
+        </h2>
+      </div>
+      <div class="reveal reveal-d2">
+        <p class="why-statement">
+          The Gulf property market moves at its own speed. <strong>Timing, relationships, and access</strong> determine outcomes — not brochures. The Noble House exists at the intersection of all three. We hold direct developer allocations, off-market mandates, and a decade of trusted relationships with HNWI clients across the region.
+        </p>
+      </div>
+    </div>
+
+    <div class="why-pillars reveal">
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 18 18"><path d="M9 2L2 7v9h4v-5h6v5h4V7L9 2z"/></svg>
+        </div>
+        <div class="pillar-title">Off-Market Access</div>
+        <p class="pillar-body">Over 40% of our transactions never reach public listings. Private seller mandates, developer reserves, and distressed sales — available exclusively to Noble House clients.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>
+        </div>
+        <div class="pillar-title">Speed of Execution</div>
+        <p class="pillar-body">Our in-house legal and documentation team completes DLD transfers in under five working days. In this market, speed is leverage.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 18 18"><path d="M3 9h12M9 3v12"/><rect x="2" y="2" width="14" height="14" rx="2"/></svg>
+        </div>
+        <div class="pillar-title">Transparent Pricing</div>
+        <p class="pillar-body">Fixed advisory fees, no hidden commissions, no dual agency. You know exactly what you pay and exactly what we earn — before you sign anything.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 18 18"><path d="M4 14s1-1 4-1 5 2 5 2V6s-1-1-4-1-5 2-5 2v8z"/><line x1="9" y1="5" x2="9" y2="15"/></svg>
+        </div>
+        <div class="pillar-title">Dedicated Advisor</div>
+        <p class="pillar-body">One advisor, one relationship. Not a call centre. Your Noble House advisor knows your criteria, your timeline, and your capital position — from first call to handover.</p>
+      </div>
+    </div>
+
+    <div class="why-stats reveal">
+      <div class="why-stat">
+        <div class="why-stat-num">AED 14<sup>B</sup></div>
+        <div class="why-stat-label">total value transacted</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-stat-num">620<sup>+</sup></div>
+        <div class="why-stat-label">clients placed globally</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-stat-num">98<sup>%</sup></div>
+        <div class="why-stat-label">client retention rate</div>
+      </div>
+      <div class="why-stat">
+        <div class="why-stat-num">11</div>
+        <div class="why-stat-label">years in the Gulf market</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title-line">Start your<br><em>search</em></h2>
+        <p class="contact-intro">
+          Tell us what you're looking for. A senior Noble House advisor will contact you within one business day — no obligation, no pressure.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 15 15"><path d="M1 3h13v10H1z"/><polyline points="1,3 7.5,9 14,3"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val"><a href="mailto:hello@thenoblehouse.ae">hello@thenoblehouse.ae</a></div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 15 15"><path d="M2 2h4l1.5 4-2 1.5a10 10 0 005 5L12 10.5l4 1.5v4a1 1 0 01-1 1C5.163 17 -2 9.837-2 1a1 1 0 011-1h3z" transform="scale(0.75) translate(1,1)"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Phone / WhatsApp</div>
+            <div class="contact-detail-val"><a href="tel:+97144000000">+971 4 400 0000</a></div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 15 15"><path d="M7.5 1C4.5 1 2 3.5 2 6.5c0 4.5 5.5 8.5 5.5 8.5S13 11 13 6.5C13 3.5 10.5 1 7.5 1z"/><circle cx="7.5" cy="6.5" r="2"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Office</div>
+            <div class="contact-detail-val">Level 22, Index Tower<br>DIFC, Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" id="fname" type="text" placeholder="Khalid" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" id="lname" type="text" placeholder="Al-Mansoori" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" id="email" type="email" placeholder="khalid@example.ae" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="budget">Budget (AED)</label>
+              <select class="form-select" id="budget">
+                <option value="">Select range</option>
+                <option>2M – 5M</option>
+                <option>5M – 10M</option>
+                <option>10M – 25M</option>
+                <option>25M – 50M</option>
+                <option>50M+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="type">Property Type</label>
+              <select class="form-select" id="type">
+                <option value="">Select type</option>
+                <option>Villa</option>
+                <option>Penthouse</option>
+                <option>Apartment</option>
+                <option>Off-Plan</option>
+                <option>Land / Plot</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-textarea" id="message" placeholder="Tell us about your ideal property — location, lifestyle, timeline…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Send Enquiry
+            <span class="form-submit-arrow">
+              <svg viewBox="0 0 15 15"><line x1="2" y1="7.5" x2="13" y2="7.5"/><polyline points="9,3.5 13,7.5 9,11.5"/></svg>
+            </span>
+          </button>
+          <p class="form-note" id="form-status">Your enquiry is confidential. We respond within one business day.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer bar -->
+    <div class="footer-bar">
+      <div class="footer-inner">
+        <div class="footer-logo">THE NOBLE <span>HOUSE</span></div>
+        <ul class="footer-links-bar">
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Noble House</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+        <div class="footer-copy">© 2026 The Noble House Real Estate LLC. RERA Registered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── Nav solidify on scroll
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('solid', window.scrollY > 60);
+}, { passive: true });
+
+// ── Hero parallax
+const heroBg = document.getElementById('hero-parallax');
+function onScroll() {
+  const y = window.scrollY;
+  if (heroBg && y < window.innerHeight) {
+    heroBg.style.transform = `scale(1.06) translateY(${y * 0.28}px)`;
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('up');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ── Property filter tabs
+document.querySelectorAll('.prop-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.prop-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ── Smooth anchors
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ── Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const status = document.getElementById('form-status');
+  status.textContent = '✓ Enquiry received. A senior advisor will contact you within one business day.';
+  status.style.color = 'var(--gold)';
+  e.target.reset();
+}
+</script>
+<script>
+// Burger menu
+const burger = document.getElementById('burger');
+const mobileNav = document.getElementById('mobileNav');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobileNav() {
+  burger.classList.remove('open');
+  mobileNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
